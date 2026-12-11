@@ -45,9 +45,9 @@ Output: [0,0,9,0,0]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 99.93%)  
-**Memory:** 71.7 MB (beats 31.37%)  
-**Submitted:** 2026-12-11T04:31:20.347Z  
+**Runtime:** 2 ms (beats 95.38%)  
+**Memory:** 71.5 MB (beats 53.21%)  
+**Submitted:** 2026-12-11T05:16:19.950Z  
 
 ```java
 class Solution {
