@@ -51,8 +51,8 @@ Since an empty string reads the same forward and backward, it is a palindrome.
 
 **Language:** Java  
 **Runtime:** 3 ms (beats 91.82%)  
-**Memory:** 43.3 MB (beats 97.20%)  
-**Submitted:** 2026-12-11T05:14:21.360Z  
+**Memory:** 43.6 MB (beats 90.33%)  
+**Submitted:** 2026-12-11T05:14:43.088Z  
 
 ```java
 class Solution {
