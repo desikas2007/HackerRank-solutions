@@ -47,37 +47,39 @@ Explanation: In this case, the given string "bcbcbc" is the longest because all 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 13 ms (beats 84.77%)  
-**Memory:** 47.1 MB (beats 50.76%)  
-**Submitted:** 2026-12-10T10:14:38.035Z  
+**Runtime:** 13 ms (beats 86.47%)  
+**Memory:** 47.1 MB (beats 57.49%)  
+**Submitted:** 2026-12-14T08:00:26.449Z  
 
 ```java
+import java.util.Arrays;
+
 class Solution {
     public int findTheLongestSubstring(String s) {
-        int[] firstIndex = new int[32];
-        for (int i = 0; i < 32; i++) {
-            firstIndex[i] = -2;
-        }
-        firstIndex[0] = -1;
+        int[] firstSeen = new int[32];
+        Arrays.fill(firstSeen, -2);
+        firstSeen[0] = -1;
+        
         int mask = 0;
-        int maxlen = 0;
+        int maxLen = 0;
+        
         for (int i = 0; i < s.length(); i++) {
             char ch = s.charAt(i);
-            if (ch == 'a') mask ^= (1 << 0);
-            else if (ch == 'e') mask ^= (1 << 1);
-            else if (ch == 'i') mask ^= (1 << 2);
-            else if (ch == 'o') mask ^= (1 << 3);
-            else if (ch == 'u') mask ^= (1 << 4);
-            if (firstIndex[mask] == -2) {
-                firstIndex[mask] = i;
+            
+            if (ch == 'a') mask ^= 1;
+            else if (ch == 'e') mask ^= 2;
+            else if (ch == 'i') mask ^= 4;
+            else if (ch == 'o') mask ^= 8;
+            else if (ch == 'u') mask ^= 16;
+            
+            if (firstSeen[mask] != -2) {
+                maxLen = Math.max(maxLen, i - firstSeen[mask]);
             } else {
-                int len = i - firstIndex[mask];
-                if (len > maxlen) {
-                    maxlen = len;
-                }
+                firstSeen[mask] = i;
             }
         }
-        return maxlen;
+        
+        return maxLen;
     }
 }
 
