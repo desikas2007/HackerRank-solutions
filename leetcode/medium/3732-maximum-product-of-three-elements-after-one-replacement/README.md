@@ -60,9 +60,9 @@ There is no way to replace an element with another integer and not have a 0 in t
 ## Solution
 
 **Language:** Java  
-**Runtime:** 44 ms (beats 16.41%)  
-**Memory:** 96.6 MB (beats 54.33%)  
-**Submitted:** 2026-12-15T05:01:29.683Z  
+**Runtime:** 43 ms (beats 22.20%)  
+**Memory:** 96.6 MB (beats 70.62%)  
+**Submitted:** 2026-12-15T05:03:59.262Z  
 
 ```java
 import java.util.*;
