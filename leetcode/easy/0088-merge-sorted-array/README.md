@@ -63,29 +63,24 @@ Note that because m = 0, there are no elements in nums1. The 0 is only there to 
 
 **Language:** Java  
 **Runtime:** 4 ms (beats 16.72%)  
-**Memory:** 43.6 MB (beats 8.52%)  
-**Submitted:** 2026-12-16T10:12:10.956Z  
+**Memory:** 43.7 MB (beats 8.52%)  
+**Submitted:** 2026-12-16T10:26:56.446Z  
 
 ```java
 class Solution {
     public void merge(int[] nums1, int m, int[] nums2, int n) {
-        int[] all = new int[m + n];
+       int [] all = new int[m+n];
+       for(int i =0;i<m;i++){
+        all[i] = nums1[i];
+      }
+      for(int i = 0;i < n; i++){
+        all[m+i] = nums2[i];
+      }
+      java.util.Arrays.sort(all);
+      for(int i = 0 ;i < all.length ; i++){
+           nums1[i] = all[i];
+      }
 
-        // copy real values of nums1
-        for (int i = 0; i < m; i++) {
-            all[i] = nums1[i];
-        }
-        // copy nums2
-        for (int i = 0; i < n; i++) {
-            all[m + i] = nums2[i];
-        }
-
-        java.util.Arrays.sort(all);   // sort small to large
-
-        // write back into nums1
-        for (int i = 0; i < all.length; i++) {
-            nums1[i] = all[i];
-        }
     }
 }
 ```
