@@ -2,31 +2,19 @@ import java.util.*;
 
 class Solution {
     public String frequencySort(String s) {
-        Map<Character, Integer> freq = new HashMap<>();
-        for (char c : s.toCharArray()) {
-            freq.put(c, freq.getOrDefault(c, 0) + 1);
+       Map<Character,Integer> map = new HashMap<>();
+       for(char ch : s.toCharArray()){
+        map.put(ch,map.getOrDefault(ch,0)+1);
+       }
+       List<Character> list = new ArrayList<>(map.keySet());
+       Collections.sort(list,(a,b)->(map.get(b)-map.get(a)));
+       StringBuilder result = new StringBuilder();
+       for(char ch:list){
+        int count = map.get(ch);
+        for(int i=0;i<count;i++){
+            result.append(ch);
         }
-
-        List<Character>[] buckets = new List[s.length() + 1];
-        for (char c : freq.keySet()) {
-            int count = freq.get(c);
-            if (buckets[count] == null) {
-                buckets[count] = new ArrayList<>();
-            }
-            buckets[count].add(c);
-        }
-
-        StringBuilder sb = new StringBuilder();
-        for (int count = buckets.length - 1; count > 0; count--) {
-            if (buckets[count] != null) {
-                for (char c : buckets[count]) {
-                    for (int i = 0; i < count; i++) {
-                        sb.append(c);
-                    }
-                }
-            }
-        }
-
-        return sb.toString();
+       }
+       return result.toString();
     }
 }
