@@ -52,29 +52,29 @@ Note that 'A' and 'a' are treated as two different characters.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 13 ms (beats 85.06%)  
-**Memory:** 46.3 MB (beats 33.72%)  
-**Submitted:** 2026-12-17T10:52:49.687Z  
+**Runtime:** 5 ms (beats 96.62%)  
+**Memory:** 45.7 MB (beats 94.59%)  
+**Submitted:** 2026-12-18T05:20:10.936Z  
 
 ```java
 import java.util.*;
 
 class Solution {
     public String frequencySort(String s) {
-       Map<Character,Integer> map = new HashMap<>();
-       for(char ch : s.toCharArray()){
-        map.put(ch,map.getOrDefault(ch,0)+1);
-       }
-       List<Character> list = new ArrayList<>(map.keySet());
-       Collections.sort(list,(a,b)->(map.get(b)-map.get(a)));
-       StringBuilder result = new StringBuilder();
-       for(char ch:list){
-        int count = map.get(ch);
-        for(int i=0;i<count;i++){
-            result.append(ch);
+        int[] freq = new int[128];
+        for (char c : s.toCharArray()) freq[c]++;
+
+        PriorityQueue<Character> pq = new PriorityQueue<>((a, b) -> freq[b] - freq[a]);
+        for (int i = 0; i < 128; i++) {
+            if (freq[i] > 0) pq.add((char) i);
         }
-       }
-       return result.toString();
+
+        StringBuilder sb = new StringBuilder();
+        while (!pq.isEmpty()) {
+            char c = pq.poll();
+            sb.append(String.valueOf(c).repeat(freq[c]));
+        }
+        return sb.toString();
     }
 }
 
