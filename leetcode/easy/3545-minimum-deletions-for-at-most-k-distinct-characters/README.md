@@ -61,8 +61,8 @@ Java
 
 **Language:** Java  
 **Runtime:** 4 ms (beats 83.81%)  
-**Memory:** 43.5 MB (beats 64.74%)  
-**Submitted:** 2026-12-22T06:28:40.341Z  
+**Memory:** 43.8 MB (beats 22.54%)  
+**Submitted:** 2026-12-22T06:47:02.861Z  
 
 ```java
 import java.util.Arrays;
