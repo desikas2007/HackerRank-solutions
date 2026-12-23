@@ -53,8 +53,8 @@ There are no 'a's, hence, every 'a' appears before every 'b' and we return true.
 
 **Language:** Java  
 **Runtime:** 1 ms (beats 63.07%)  
-**Memory:** 42.3 MB (beats 60.82%)  
-**Submitted:** 2026-12-23T05:58:07.401Z  
+**Memory:** 42.2 MB (beats 90.79%)  
+**Submitted:** 2026-12-23T06:46:49.695Z  
 
 ```java
 class Solution {
